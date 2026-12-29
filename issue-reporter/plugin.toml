@@ -1,0 +1,14 @@
+id = "nortica/issue-reporter"
+name = "Nortica Ticket"
+version = "1.0.0"
+plugin_api = 24
+author = "Nortica Linux"
+license = "MIT"
+dependencies = ["xdg-open"]
+tags = ["bar", "utility"]
+icon = "ticket"
+description = "Open a new Nortica Linux issue on GitHub."
+
+[[widget]]
+id = "ticket"
+entry = "ticket.luau"
