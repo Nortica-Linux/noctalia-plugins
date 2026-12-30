@@ -10,7 +10,7 @@
 
 ## Add the source
 
-In Noctalia’s plugin settings, add a Git source named `nortica` with this URL (preconfigured on Nortica Linux v1.5.1+):
+In Noctalia’s plugin settings, add a Git source named `Nortica` with this URL (preconfigured on Nortica Linux v1.5.1+):
 
 ```text
 https://github.com/Nortica-Linux/noctalia-plugins
