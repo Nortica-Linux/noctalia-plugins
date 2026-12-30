@@ -1,0 +1,22 @@
+id = "nortica/service-failures"
+name = "Service Failures"
+version = "1.0.0"
+plugin_api = 24
+author = "Nortica Linux"
+license = "MIT"
+dependencies = ["systemctl"]
+tags = ["bar", "panel", "system"]
+icon = "activity"
+description = "Monitor failed systemd system and user services."
+
+[[widget]]
+id = "status"
+entry = "status.luau"
+
+[[panel]]
+id = "details"
+entry = "panel.luau"
+width = 720
+height = 600
+placement = "attached"
+open_near_click = true

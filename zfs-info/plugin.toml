@@ -1,0 +1,29 @@
+id = "nortica/zfs-info"
+name = "ZFS Info"
+version = "1.0.0"
+plugin_api = 24
+author = "Nortica Linux"
+license = "MIT"
+dependencies = ["zpool", "zfs"]
+tags = ["bar", "panel", "system"]
+icon = "database"
+description = "Monitor ZFS pool health, capacity, I/O and datasets."
+
+[[setting]]
+key = "show_usage"
+type = "bool"
+label_key = "settings.show_usage.label"
+description_key = "settings.show_usage.description"
+default = false
+
+[[widget]]
+id = "status"
+entry = "status.luau"
+
+[[panel]]
+id = "details"
+entry = "panel.luau"
+width = 680
+height = 700
+placement = "attached"
+open_near_click = true

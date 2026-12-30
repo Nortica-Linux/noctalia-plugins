@@ -1,23 +1,26 @@
 # Updates
 
-Shows the total available APT package and system Flatpak updates at startup and
-every hour. System Flatpaks match the `sudo flatpak update` in your `xu` alias.
-Click to open Alacritty and run `xu` in interactive Zsh, then keep a shell open.
-Right-click to refresh immediately (if a check is already running, it finishes first).
+Count available APT and system Flatpak updates hourly and run upgrades in a terminal on click.
 
-APT fetches fresh package lists into `$XDG_CACHE_HOME/noctalia-update-counter/apt`
-(default: `~/.cache/noctalia-update-counter/apt`) before counting updates against
-the installed system packages. System APT lists are left untouched; no sudo is
-needed. System APT update hooks are disabled for this private refresh.
-The widget does not install updates.
-Flatpak checks the remote for updates. Failed checks retry after five minutes and
-show the error in the tooltip. Previously successful counts are retained: `*`
-marks a stale total, while `?` means a complete total is not available yet.
-Successful checks return to the hourly schedule.
+## Plugin
 
-Enable `foelkdavid/updates` and add this widget to your bar:
+| Field | Value |
+| --- | --- |
+| ID | `nortica/updates` |
+| Entries | Bar widget `status` |
 
-```toml
-[widget.updates]
-type = "foelkdavid/updates:status"
-```
+## Usage
+
+Add **Updates** to your bar. APT lists are refreshed in a private user cache under `$XDG_CACHE_HOME/nortica-updates/apt` without touching system lists or prompting for `sudo`. Failed checks retry after 5 minutes (`*` marks a stale total, `?` marks an unavailable total).
+
+Left-click to run the upgrade in Alacritty; right-click to refresh immediately.
+
+## Settings
+
+| Key | Default | Description |
+| --- | --- | --- |
+| `command` | `""` | Custom shell command on click. Leave empty for `sudo apt update && sudo apt upgrade` (plus `flatpak update` when installed) in Alacritty. |
+
+## Requirements
+
+`apt`, `apt-get`, `sh`, and `alacritty` (included on Nortica Linux). `flatpak` is checked automatically when installed.

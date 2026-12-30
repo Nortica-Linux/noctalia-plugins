@@ -1,22 +1,22 @@
-id          = "foelkdavid/vm-info"
-name        = "VM Info"
-version     = "1.0.2"
-plugin_api  = 24
-author      = "David Fölk"
-description = "QEMU/KVM virtual machine status, memory, networking and storage information"
-
+id = "nortica/vm-info"
+name = "VM Info"
+version = "1.0.0"
+plugin_api = 24
+author = "Nortica Linux"
+license = "MIT"
 dependencies = ["virsh"]
+tags = ["bar", "panel", "system"]
+icon = "server"
+description = "Monitor QEMU/KVM virtual machines via libvirt."
 
 [[widget]]
-id    = "status"
-entry = "vm-status.luau"
+id = "status"
+entry = "status.luau"
 
 [[panel]]
-id    = "details"
-entry = "vm-panel.luau"
-
-width = 720
-height = 720
-placement = "floating"
-position = "auto"
+id = "details"
+entry = "panel.luau"
+width = 680
+height = 680
+placement = "attached"
 open_near_click = true

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <title>Service Failures bar widget and panel</title>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.25" fill="#504945"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="540" fill="#1d2021"/>
+  <rect width="960" height="540" fill="url(#grid)"/>
+  <g font-family="Noto Sans" fill="#fbf1c7">
+    <text x="60" y="96" font-size="54" font-weight="bold">Service Failures</text>
+    <rect x="728" y="51" width="172" height="52" rx="26" fill="#b8bb26"/>
+    <text x="814" y="85" font-size="22" text-anchor="middle" fill="#1d2021" font-weight="bold">Bar + panel</text>
+    <rect x="60" y="163" width="840" height="317" rx="28" fill="#3c3836"/>
+    <path d="M88 163h784q28 0 28 28v73H60v-73q0-28 28-28" fill="#282828"/>
+    <g transform="translate(91 183) scale(.58)" fill="none" stroke="#b8bb26" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M50 6 L30 30 H70 M50 30 L18 57 H82 M50 57 L6 84 H94 M50 84 V100"/>
+    </g>
+    <g fill="#928374">
+      <rect x="181" y="207" width="42" height="13" rx="6" fill="#fbf1c7"/>
+      <circle cx="245" cy="214" r="7"/><circle cx="270" cy="214" r="7"/>
+    </g>
+    <rect x="441" y="176" width="78" height="76" rx="22" fill="#504945"/>
+    <g fill="none" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <path stroke="#fb4934" d="M456 214h10l6-17 11 34 9-25 5 8h7"/>
+      <path stroke="#ebdbb2" d="M703 208q20-18 40 0m-33 8q13-12 26 0m-18 8q5-4 10 0M774 207h7l12-10v34l-12-10h-7zM802 205q9 9 0 18M830 201h31v25h-31zM868 211v5"/>
+    </g>
+    <rect x="206" y="278" width="548" height="180" rx="20" fill="#282828"/>
+    <text x="234" y="314" font-size="22" font-weight="bold">Service Failures</text>
+    <text x="726" y="313" font-size="17" text-anchor="end" fill="#a89984">1 failed · system &amp; user</text>
+    <line x1="206" y1="330" x2="754" y2="330" stroke="#504945" stroke-width="1.5"/>
+    <rect x="228" y="346" width="504" height="94" rx="14" fill="#3c3836"/>
+    <text x="248" y="378" font-size="20" font-weight="bold" fill="#fb4934">zfs-autosnap.service</text>
+    <text x="712" y="376" font-size="16" text-anchor="end" fill="#928374">system</text>
+    <text x="248" y="404" font-size="16" fill="#ebdbb2">Active: failed (Result: exit-code)</text>
+    <text x="248" y="427" font-size="15" fill="#a89984">Main process exited, code=exited, status=1/FAILURE</text>
+  </g>
+</svg>

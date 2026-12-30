@@ -1,34 +1,18 @@
 # VM Info
 
-Noctalia v5 bar plugin for QEMU/KVM virtual machines managed through libvirt/virsh.
+Monitor QEMU/KVM virtual machines across `qemu:///system` and `qemu:///session` with a bar indicator and details panel.
 
-## Features
+## Plugin
 
-- Single compact bar icon.
-- Automatically checks both `qemu:///system` and `qemu:///session`.
-- Native Noctalia details panel.
-- Opens near the clicked widget using screen-bounded floating placement, including on short side bars.
-- Shows VM state, vCPU count, memory usage, relevant IPv4 addresses, disks, UUID, and libvirt connection.
-- IPv4 discovery tries QEMU guest agent, libvirt DHCP leases, then ARP.
-- Filters IPv6, loopback (`127.0.0.0/8`), `0.0.0.0`, and broadcast addresses.
+| Field | Value |
+| --- | --- |
+| ID | `nortica/vm-info` |
+| Entries | Bar widget `status`, panel `details` |
 
-## Install
+## Usage
 
-Copy the plugin directory to:
+Add **VM Info** to your bar. Click the server icon to inspect each VM's state, vCPU count, memory usage, IPv4 addresses (via guest agent, DHCP lease, or ARP), disks, and UUID.
 
-```text
-~/.local/share/noctalia/plugins/vm-info/
-```
+## Requirements
 
-Then reload Noctalia:
-
-```bash
-noctalia msg config-reload
-```
-
-Widget type:
-
-```toml
-[widget.vm-info]
-type = "foelkdavid/vm-info:status"
-```
+`virsh` (`libvirt-clients`) and access to `qemu:///system` or `qemu:///session`.

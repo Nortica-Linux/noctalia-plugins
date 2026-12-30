@@ -1,15 +1,19 @@
 # Nortica Linux plugins for Noctalia
 
-[![Nortica Ticket](issue-reporter/thumbnail.webp)](issue-reporter/)
-
-**[Nortica Ticket](issue-reporter/)** opens a new Nortica Linux issue on GitHub.
+| | Plugin | Summary |
+| --- | --- | --- |
+| [<img src="issue-reporter/thumbnail.webp" alt="Nortica Ticket" width="180">](issue-reporter/) | **[Nortica Ticket](issue-reporter/)** | Open a new Nortica Linux issue on GitHub. |
+| [<img src="service-failures/thumbnail.webp" alt="Service Failures" width="180">](service-failures/) | **[Service Failures](service-failures/)** | Monitor failed systemd system and user services. |
+| [<img src="updates/thumbnail.webp" alt="Updates" width="180">](updates/) | **[Updates](updates/)** | Check for APT and Flatpak updates and upgrade in a terminal. |
+| [<img src="vm-info/thumbnail.webp" alt="VM Info" width="180">](vm-info/) | **[VM Info](vm-info/)** | Monitor QEMU/KVM virtual machines via libvirt. |
+| [<img src="zfs-info/thumbnail.webp" alt="ZFS Info" width="180">](zfs-info/) | **[ZFS Info](zfs-info/)** | Monitor ZFS pool health, capacity, I/O and datasets. |
 
 ## Add the source
 
-In Noctalia’s plugin settings, add a Git source named `nortica` with this URL.
+In Noctalia’s plugin settings, add a Git source named `nortica` with this URL (preconfigured on Nortica Linux v1.5.1+):
 
 ```text
 https://github.com/Nortica-Linux/noctalia-plugins
 ```
 
-Enable **Nortica Ticket** and add it to your bar.
+Enable the plugins you want and add them to your bar.

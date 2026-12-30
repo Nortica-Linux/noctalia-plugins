@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <title>Updates bar widget</title>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.25" fill="#504945"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="540" fill="#1d2021"/>
+  <rect width="960" height="540" fill="url(#grid)"/>
+  <g font-family="Noto Sans" fill="#fbf1c7">
+    <text x="60" y="96" font-size="54" font-weight="bold">Updates</text>
+    <rect x="749" y="51" width="151" height="52" rx="26" fill="#b8bb26"/>
+    <text x="824" y="85" font-size="22" text-anchor="middle" fill="#1d2021" font-weight="bold">Bar widget</text>
+    <rect x="60" y="163" width="840" height="317" rx="28" fill="#3c3836"/>
+    <path d="M88 163h784q28 0 28 28v73H60v-73q0-28 28-28" fill="#282828"/>
+    <g transform="translate(91 183) scale(.58)" fill="none" stroke="#b8bb26" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M50 6 L30 30 H70 M50 30 L18 57 H82 M50 57 L6 84 H94 M50 84 V100"/>
+    </g>
+    <g fill="#928374">
+      <rect x="181" y="207" width="42" height="13" rx="6" fill="#fbf1c7"/>
+      <circle cx="245" cy="214" r="7"/><circle cx="270" cy="214" r="7"/>
+    </g>
+    <rect x="414" y="176" width="132" height="76" rx="22" fill="#504945"/>
+    <g fill="none" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <path stroke="#b8bb26" d="M452 195v24m-10-9 10 10 10-10M436 227v4q0 4 4 4h24q4 0 4-4v-4"/>
+      <path stroke="#ebdbb2" d="M703 208q20-18 40 0m-33 8q13-12 26 0m-18 8q5-4 10 0M774 207h7l12-10v34l-12-10h-7zM802 205q9 9 0 18M830 201h31v25h-31zM868 211v5"/>
+    </g>
+    <text x="484" y="225" font-size="30" font-weight="bold">12</text>
+    <rect x="248" y="294" width="464" height="140" rx="20" fill="#282828"/>
+    <text x="480" y="338" font-size="26" font-weight="bold" text-anchor="middle">12 updates available</text>
+    <text x="480" y="376" font-size="21" text-anchor="middle" fill="#ebdbb2">APT: 9  ·  Flatpak: 3</text>
+    <text x="480" y="411" font-size="17" text-anchor="middle" fill="#a89984">Left-click: upgrade  ·  Right-click: refresh</text>
+    <path fill="#fbf1c7" stroke="#1d2021" stroke-width="4" stroke-linejoin="round" d="M518 228l44 31-18 3 11 22-11 6-12-23-12 13z"/>
+  </g>
+</svg>

@@ -1,0 +1,17 @@
+{
+  "settings.command.label": "Upgrade command",
+  "settings.command.description": "Optional shell command to run on click. Leave empty to upgrade APT and Flatpak in Alacritty.",
+  "tooltip.checking": "Checking for updates…",
+  "tooltip.up_to_date": "System is up to date",
+  "tooltip.one": "1 update available",
+  "tooltip.many": "%d updates available",
+  "tooltip.stale": "Last known update count (stale)",
+  "tooltip.unavailable": "Update count unavailable",
+  "tooltip.cached": "(last check)",
+  "tooltip.retry": "Retrying in 5 minutes",
+  "tooltip.hint": "Left-click: upgrade · Right-click: refresh",
+  "error.timeout": "timed out",
+  "error.truncated": "output truncated",
+  "error.exit": "exit %d",
+  "launch_error": "Couldn’t start the upgrade terminal."
+}
