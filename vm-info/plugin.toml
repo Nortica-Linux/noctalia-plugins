@@ -1,0 +1,22 @@
+id          = "foelkdavid/vm-info"
+name        = "VM Info"
+version     = "1.0.2"
+plugin_api  = 24
+author      = "David Fölk"
+description = "QEMU/KVM virtual machine status, memory, networking and storage information"
+
+dependencies = ["virsh"]
+
+[[widget]]
+id    = "status"
+entry = "vm-status.luau"
+
+[[panel]]
+id    = "details"
+entry = "vm-panel.luau"
+
+width = 720
+height = 720
+placement = "floating"
+position = "auto"
+open_near_click = true

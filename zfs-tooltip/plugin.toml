@@ -1,0 +1,28 @@
+id          = "foelkdavid/zfs-tooltip"
+name        = "ZFS Info"
+version     = "1.0.0"
+plugin_api  = 24
+author      = "David Fölk"
+description = "ZFS pool health, usage, I/O and dataset information"
+
+dependencies = ["zpool", "zfs"]
+
+[[setting]]
+key             = "show_usage"
+type            = "bool"
+label_key       = "settings.show_usage.label"
+description_key = "settings.show_usage.description"
+default         = false
+
+[[widget]]
+id    = "status"
+entry = "zfs-status.luau"
+
+[[panel]]
+id    = "details"
+entry = "zfs-panel.luau"
+
+width = 680
+height = 720
+placement = "attached"
+open_near_click = true

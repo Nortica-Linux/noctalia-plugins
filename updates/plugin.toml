@@ -1,0 +1,11 @@
+id = "foelkdavid/updates"
+name = "Updates"
+version = "1.0.1"
+plugin_api = 24
+author = "David Fölk"
+description = "Hourly APT and Flatpak update count; click to run xu in Alacritty"
+dependencies = ["apt", "apt-get", "sh", "alacritty", "zsh"]
+
+[[widget]]
+id = "status"
+entry = "status.luau"

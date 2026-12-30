@@ -1,0 +1,19 @@
+id = "foelkdavid/systemd-failures"
+name = "Service Failures"
+version = "1.1.0"
+plugin_api = 24
+author = "David Fölk"
+description = "Systemd and runit service issues with automatic init detection"
+dependencies = ["sh", "readlink"]
+
+[[widget]]
+id = "status"
+entry = "status.luau"
+
+[[panel]]
+id = "details"
+entry = "panel.luau"
+width = 760
+height = 640
+placement = "attached"
+open_near_click = true
