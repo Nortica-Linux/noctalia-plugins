@@ -14,6 +14,19 @@ added_at = 1798577097
 updated_at = 1798577097
 
 [[plugin]]
+id = "nortica/nortica-update"
+name = "Nortica Update"
+version = "1.0.0"
+author = "Nortica Linux"
+license = "MIT"
+icon = "refresh-dot"
+description = "Check for new Nortica Linux releases and run nortica --update."
+plugin_api = 24
+tags = ["bar", "system"]
+added_at = 1798636876
+updated_at = 1798636876
+
+[[plugin]]
 id = "nortica/service-failures"
 name = "Service Failures"
 version = "1.0.0"
