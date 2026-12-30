@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <title>Nortica Update bar widget</title>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.25" fill="#504945"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="540" fill="#1d2021"/>
+  <rect width="960" height="540" fill="url(#grid)"/>
+  <g font-family="Noto Sans" fill="#fbf1c7">
+    <text x="60" y="96" font-size="54" font-weight="bold">Nortica Update</text>
+    <rect x="749" y="51" width="151" height="52" rx="26" fill="#b8bb26"/>
+    <text x="824" y="85" font-size="22" text-anchor="middle" fill="#1d2021" font-weight="bold">Bar widget</text>
+    <rect x="60" y="163" width="840" height="317" rx="28" fill="#3c3836"/>
+    <path d="M88 163h784q28 0 28 28v73H60v-73q0-28 28-28" fill="#282828"/>
+    <g transform="translate(91 183) scale(.58)" fill="none" stroke="#b8bb26" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M50 6 L30 30 H70 M50 30 L18 57 H82 M50 57 L6 84 H94 M50 84 V100"/>
+    </g>
+    <g fill="#928374">
+      <rect x="181" y="207" width="42" height="13" rx="6" fill="#fbf1c7"/>
+      <circle cx="245" cy="214" r="7"/><circle cx="270" cy="214" r="7"/>
+    </g>
+    <rect x="394" y="176" width="172" height="76" rx="22" fill="#504945"/>
+    <g fill="none" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <g stroke="#b8bb26">
+        <path d="M448 206a16 16 0 0 0-28-6l-4 6m0-10v10h10"/>
+        <path d="M416 222a16 16 0 0 0 28 6l4-6m0 10v-10h-10"/>
+      </g>
+      <path stroke="#ebdbb2" d="M703 208q20-18 40 0m-33 8q13-12 26 0m-18 8q5-4 10 0M774 207h7l12-10v34l-12-10h-7zM802 205q9 9 0 18M830 201h31v25h-31zM868 211v5"/>
+    </g>
+    <circle cx="432" cy="214" r="3.5" fill="#b8bb26"/>
+    <text x="468" y="224" font-size="26" font-weight="bold">1.5.3</text>
+    <rect x="224" y="294" width="512" height="140" rx="20" fill="#282828"/>
+    <text x="480" y="339" font-size="26" font-weight="bold" text-anchor="middle">Nortica 1.5.2 → 1.5.3 available</text>
+    <text x="480" y="376" font-size="19" text-anchor="middle" fill="#ebdbb2">Quieter CLI and Nortica plugin source</text>
+    <text x="480" y="411" font-size="17" text-anchor="middle" fill="#a89984">Left-click: nortica --update  ·  Right-click: check</text>
+    <path fill="#fbf1c7" stroke="#1d2021" stroke-width="4" stroke-linejoin="round" d="M538 228l44 31-18 3 11 22-11 6-12-23-12 13z"/>
+  </g>
+</svg>

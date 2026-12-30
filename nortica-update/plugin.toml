@@ -1,0 +1,14 @@
+id = "nortica/nortica-update"
+name = "Nortica Update"
+version = "1.0.0"
+plugin_api = 24
+author = "Nortica Linux"
+license = "MIT"
+dependencies = ["nortica"]
+tags = ["bar", "system"]
+icon = "refresh-dot"
+description = "Check for new Nortica Linux releases and run nortica --update."
+
+[[widget]]
+id = "status"
+entry = "status.luau"

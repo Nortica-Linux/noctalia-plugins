@@ -3,6 +3,7 @@
 | | Plugin | Summary |
 | --- | --- | --- |
 | [<img src="issue-reporter/thumbnail.webp" alt="Nortica Ticket" width="180">](issue-reporter/) | **[Nortica Ticket](issue-reporter/)** | Open a new Nortica Linux issue on GitHub. |
+| [<img src="nortica-update/thumbnail.webp" alt="Nortica Update" width="180">](nortica-update/) | **[Nortica Update](nortica-update/)** | Check for new Nortica Linux releases and run `nortica --update`. |
 | [<img src="service-failures/thumbnail.webp" alt="Service Failures" width="180">](service-failures/) | **[Service Failures](service-failures/)** | Monitor failed systemd system and user services. |
 | [<img src="updates/thumbnail.webp" alt="Updates" width="180">](updates/) | **[Updates](updates/)** | Check for APT and Flatpak updates and upgrade in a terminal. |
 | [<img src="vm-info/thumbnail.webp" alt="VM Info" width="180">](vm-info/) | **[VM Info](vm-info/)** | Monitor QEMU/KVM virtual machines via libvirt. |

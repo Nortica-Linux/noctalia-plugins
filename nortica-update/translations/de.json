@@ -1,0 +1,16 @@
+{
+  "tooltip.checking": "Suche nach Nortica-Updates…",
+  "tooltip.up_to_date": "Nortica ist aktuell",
+  "tooltip.up_to_date_version": "Nortica %s ist aktuell",
+  "tooltip.available": "Nortica %s verfügbar",
+  "tooltip.available_from": "Nortica %s → %s verfügbar",
+  "tooltip.error": "Nortica-Updates konnten nicht geprüft werden",
+  "tooltip.retry": "Neuer Versuch in 15 Minuten",
+  "tooltip.hint_update": "Linksklick: nortica --update ausführen · Rechtsklick: jetzt prüfen",
+  "tooltip.hint_check": "Klicken zum Prüfen",
+  "notify.title": "Nortica %s verfügbar",
+  "notify.body": "Klicke auf das Nortica-Update-Widget, um nortica --update auszuführen.",
+  "error.timeout": "Zeitüberschreitung",
+  "error.start": "nortica konnte nicht gestartet werden",
+  "launch_error": "Alacritty konnte für nortica --update nicht geöffnet werden."
+}
