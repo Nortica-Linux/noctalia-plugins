@@ -9,6 +9,7 @@
   "tooltip.hint": "Linksklick: nortica --update · Rechtsklick: jetzt prüfen",
   "notify.title": "Nortica %s verfügbar",
   "notify.body": "Klicke auf das Nortica-Update-Widget, um nortica --update auszuführen.",
+  "notify.up_to_date": "Keine Updates verfügbar",
   "error.timeout": "Zeitüberschreitung",
   "error.start": "nortica konnte nicht gestartet werden",
   "launch_error": "Alacritty konnte für nortica --update nicht geöffnet werden."

@@ -139,6 +139,10 @@ function onRightClick()
 end
 
 function onClick()
+  if not latest then
+    noctalia.notify(noctalia.tr("notify.up_to_date"))
+    return
+  end
   if not noctalia.runAsync({ "alacritty", "-e", "sh", "-c", UPGRADE_CMD }) then
     noctalia.notifyError(noctalia.tr("launch_error"))
   end
