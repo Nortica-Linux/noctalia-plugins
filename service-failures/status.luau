@@ -15,17 +15,17 @@ local function render()
   barWidget.setGlyphColor(count > 0 and "error" or (failedChecks > 0 and "secondary" or "outline"))
   barWidget.setText("")
 
-  local tooltip = noctalia.tr("tooltip.checking")
+  local tooltip = "Checking systemd services…"
   if snapshot then
     if count == 0 then
-      tooltip = noctalia.tr("tooltip.healthy")
+      tooltip = "All systemd services healthy"
     elseif count == 1 then
-      tooltip = noctalia.tr("tooltip.one")
+      tooltip = "1 failed systemd service"
     else
-      tooltip = string.format(noctalia.tr("tooltip.many"), count)
+      tooltip = string.format("%d failed systemd services", count)
     end
     if failedChecks > 0 then
-      tooltip = tooltip .. "\n" .. noctalia.tr("tooltip.partial")
+      tooltip = tooltip .. "\nSome service states could not be checked."
     end
   end
 

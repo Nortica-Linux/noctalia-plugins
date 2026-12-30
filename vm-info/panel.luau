@@ -108,13 +108,13 @@ local function memoryRow(vm)
   end
 
   if not vm.memoryPercent then
-    return kv(noctalia.tr("label.memory"), text)
+    return kv("Memory", text)
   end
 
   local color = vm.memoryPercent >= 90 and "error" or "primary"
   return ui.column({ gap = 5 }, {
     ui.row({ gap = 10, align = "center", justify = "space_between" }, {
-      ui.label({ text = noctalia.tr("label.memory"), color = "on_surface_variant" }),
+      ui.label({ text = "Memory", color = "on_surface_variant" }),
       ui.label({ text = text, color = color, fontWeight = "bold" }),
     }),
     ui.progress({
@@ -152,7 +152,7 @@ local function vmCard(vm)
       ui.column({ gap = 1, flexGrow = 1 }, {
         ui.label({ text = vm.name, fontSize = 16, fontWeight = "bold", color = "on_surface" }),
         ui.label({
-          text = noctalia.tr("connection." .. vm.connection) .. " · " .. backend.stateName(vm.state),
+          text = vm.connection .. " · " .. backend.stateName(vm.state),
           color = color,
           fontSize = 12,
         }),
@@ -168,11 +168,11 @@ local function vmCard(vm)
   }
 
   if backend.isActive(vm.state) then
-    table.insert(rows, kv(noctalia.tr("label.ipv4"), #vm.ips > 0 and table.concat(vm.ips, "\n") or "—"))
+    table.insert(rows, kv("IPv4", #vm.ips > 0 and table.concat(vm.ips, "\n") or "—"))
   end
 
   if #vm.disks > 0 then
-    table.insert(rows, kv(noctalia.tr("label.disks"), diskText(vm.disks)))
+    table.insert(rows, kv("Disks", diskText(vm.disks)))
   end
 
   if meta.uuid then
@@ -191,7 +191,7 @@ local function buildBody()
   if loading and #vms == 0 then
     return {
       ui.column({ padding = 14, fill = "surface_variant/0.45", radius = 10 }, {
-        ui.label({ text = noctalia.tr("panel.loading"), color = "on_surface_variant" }),
+        ui.label({ text = "Checking virtual machines…", color = "on_surface_variant" }),
       }),
     }
   end
@@ -201,12 +201,14 @@ local function buildBody()
     return {
       ui.column({ gap = 6, padding = 14, fill = "surface_variant/0.45", radius = 10 }, {
         ui.label({
-          text = noConn and noctalia.tr("empty.no_connection") or noctalia.tr("empty.no_vms"),
+          text = noConn and "Couldn’t connect to libvirt." or "No virtual machines found.",
           color = noConn and "error" or "on_surface",
           fontWeight = "bold",
         }),
         ui.label({
-          text = noConn and noctalia.tr("empty.no_connection_hint") or noctalia.tr("empty.no_vms_hint"),
+          text = noConn
+            and "Check that libvirtd is running and your user can access qemu:///system or qemu:///session."
+            or "Both qemu:///system and qemu:///session are checked automatically.",
           color = "on_surface_variant",
           maxLines = 4,
         }),
@@ -235,15 +237,15 @@ local function render()
     end
   end
 
-  local parts = { string.format(noctalia.tr("panel.subtitle"), running, #vms) }
+  local parts = { string.format("%d running / %d total", running, #vms) }
   if paused > 0 then
-    table.insert(parts, string.format(noctalia.tr("panel.paused"), paused))
+    table.insert(parts, string.format("%d paused", paused))
   end
 
   local conns = {}
   for _, connection in ipairs(backend.CONNECTIONS) do
     if available[connection.label] then
-      table.insert(conns, noctalia.tr("connection." .. connection.label))
+      table.insert(conns, connection.label)
     end
   end
   if #conns > 0 then
@@ -254,11 +256,11 @@ local function render()
     ui.row({ padding = 14, gap = 10, align = "center" }, {
       ui.glyph({ name = "server", size = 22, color = running > 0 and "primary" or "on_surface" }),
       ui.column({ gap = 2, flexGrow = 1 }, {
-        ui.label({ text = noctalia.tr("panel.title"), fontSize = 18, fontWeight = "bold" }),
+        ui.label({ text = "Virtual Machines", fontSize = 18, fontWeight = "bold" }),
         ui.label({ text = table.concat(parts, " · "), color = "on_surface_variant" }),
       }),
-      ui.button({ glyph = "refresh", variant = "ghost", tooltip = noctalia.tr("action.refresh"), onClick = "refreshNow" }),
-      ui.button({ glyph = "close", variant = "ghost", tooltip = noctalia.tr("action.close"), onClick = "closePanel" }),
+      ui.button({ glyph = "refresh", variant = "ghost", tooltip = "Refresh", onClick = "refreshNow" }),
+      ui.button({ glyph = "close", variant = "ghost", tooltip = "Close", onClick = "closePanel" }),
     }),
     ui.separator({ color = "outline/0.3" }),
     ui.scroll({ flexGrow = 1, gap = 12, padding = 14, align = "stretch" }, buildBody()),

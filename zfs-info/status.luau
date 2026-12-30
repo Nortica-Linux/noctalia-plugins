@@ -52,10 +52,10 @@ end
 
 local function tooltipText()
   if not loaded then
-    return noctalia.tr("tooltip.checking")
+    return "Checking ZFS pools…"
   end
   if #pools == 0 then
-    return noctalia.tr("tooltip.unavailable")
+    return "ZFS: no pools available"
   end
   local lines = {}
   for _, pool in ipairs(pools) do

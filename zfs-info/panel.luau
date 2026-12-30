@@ -84,18 +84,18 @@ local function datasetCard(dataset)
       ui.label({ text = dataset.type, color = "outline", fontSize = 11 }),
     }),
     ui.separator({ color = "outline/0.20" }),
-    kv(noctalia.tr("label.used"), dataset.used),
-    kv(noctalia.tr("label.available"), dataset.available),
-    kv(noctalia.tr("label.referenced"), dataset.referenced),
+    kv("Used", dataset.used),
+    kv("Available", dataset.available),
+    kv("Referenced", dataset.referenced),
   }
 
-  addUseful(rows, noctalia.tr("label.mountpoint"), dataset.mountpoint)
-  addUseful(rows, noctalia.tr("label.compression"), dataset.compression)
+  addUseful(rows, "Mountpoint", dataset.mountpoint)
+  addUseful(rows, "Compression", dataset.compression)
   if isUseful(dataset.compressratio) and dataset.compressratio ~= "1.00x" then
-    table.insert(rows, kv(noctalia.tr("label.ratio"), dataset.compressratio))
+    table.insert(rows, kv("Compression ratio", dataset.compressratio))
   end
-  addUseful(rows, noctalia.tr("label.quota"), dataset.quota)
-  addUseful(rows, noctalia.tr("label.refquota"), dataset.refquota)
+  addUseful(rows, "Quota", dataset.quota)
+  addUseful(rows, "Refquota", dataset.refquota)
 
   return ui.column({
     gap = 6,
@@ -109,7 +109,7 @@ local function buildBody()
   local body = {}
 
   if errorMessage then
-    table.insert(body, section(noctalia.tr("section.error"), {
+    table.insert(body, section("Error", {
       ui.label({ text = errorMessage, color = "error", maxLines = 4 }),
     }))
   end
@@ -117,52 +117,52 @@ local function buildBody()
   if summary then
     local pct = capacityNumber(summary.capacity)
     local overview = {
-      kv(noctalia.tr("label.health"), summary.health, healthColor(summary.health)),
+      kv("Health", summary.health, healthColor(summary.health)),
       ui.progress({ progress = pct / 100, fill = capacityColor(pct), track = "outline/0.25", height = 8 }),
-      kv(noctalia.tr("label.capacity"), summary.capacity, capacityColor(pct)),
-      kv(noctalia.tr("label.size"), summary.size),
-      kv(noctalia.tr("label.allocated"), summary.allocated),
-      kv(noctalia.tr("label.free"), summary.free),
+      kv("Capacity", summary.capacity, capacityColor(pct)),
+      kv("Size", summary.size),
+      kv("Allocated", summary.allocated),
+      kv("Free", summary.free),
     }
-    addUseful(overview, noctalia.tr("label.fragmentation"), summary.fragmentation)
+    addUseful(overview, "Fragmentation", summary.fragmentation)
     if isUseful(summary.dedupratio) and summary.dedupratio ~= "1.00x" then
-      table.insert(overview, kv(noctalia.tr("label.dedup"), summary.dedupratio))
+      table.insert(overview, kv("Dedup ratio", summary.dedupratio))
     end
-    table.insert(body, section(noctalia.tr("section.overview"), overview))
+    table.insert(body, section("Overview", overview))
   end
 
   if scanText then
-    table.insert(body, section(noctalia.tr("section.scan"), {
+    table.insert(body, section("Scan", {
       ui.label({ text = scanText, color = "on_surface", maxLines = 5 }),
     }))
   end
 
   if errorsText then
     local ok = errorsText == "No known data errors"
-    table.insert(body, section(noctalia.tr("section.errors"), {
+    table.insert(body, section("Errors", {
       ui.label({ text = errorsText, color = ok and "on_surface" or "error", maxLines = 6 }),
     }))
   end
 
   if ioStats then
-    table.insert(body, section(noctalia.tr("section.io"), {
-      kv(noctalia.tr("label.read_ops"), ioStats.readOps),
-      kv(noctalia.tr("label.write_ops"), ioStats.writeOps),
-      kv(noctalia.tr("label.read_bw"), ioStats.readBandwidth .. "/s"),
-      kv(noctalia.tr("label.write_bw"), ioStats.writeBandwidth .. "/s"),
+    table.insert(body, section("Current I/O", {
+      kv("Read ops/s", ioStats.readOps),
+      kv("Write ops/s", ioStats.writeOps),
+      kv("Read", ioStats.readBandwidth .. "/s"),
+      kv("Write", ioStats.writeBandwidth .. "/s"),
     }))
   end
 
   if #datasets == 0 then
-    table.insert(body, section(noctalia.tr("section.datasets"), {
-      ui.label({ text = noctalia.tr("empty.datasets"), color = "outline" }),
+    table.insert(body, section("Datasets", {
+      ui.label({ text = "No datasets found.", color = "outline" }),
     }))
   else
     local cards = {}
     for _, dataset in ipairs(datasets) do
       table.insert(cards, datasetCard(dataset))
     end
-    table.insert(body, section(string.format(noctalia.tr("section.datasets_count"), #datasets), cards))
+    table.insert(body, section(string.format("Datasets (%d)", #datasets), cards))
   end
 
   return body
@@ -180,13 +180,13 @@ local function render()
       ui.column({ gap = 2, flexGrow = 1 }, {
         ui.label({ text = selectedPool or "ZFS", fontSize = 18, fontWeight = "bold" }),
         ui.label({
-          text = health or noctalia.tr("panel.loading"),
+          text = health or "Loading…",
           color = health and healthColor(health) or "outline",
         }),
       }),
-      ui.button({ glyph = "refresh", variant = "ghost", tooltip = noctalia.tr("action.refresh"), onClick = "refreshNow" }),
-      ui.button({ glyph = "settings", variant = "ghost", tooltip = noctalia.tr("action.settings"), onClick = "openPluginSettings" }),
-      ui.button({ glyph = "close", variant = "ghost", tooltip = noctalia.tr("action.close"), onClick = "closePanel" }),
+      ui.button({ glyph = "refresh", variant = "ghost", tooltip = "Refresh", onClick = "refreshNow" }),
+      ui.button({ glyph = "settings", variant = "ghost", tooltip = "ZFS Info settings", onClick = "openPluginSettings" }),
+      ui.button({ glyph = "close", variant = "ghost", tooltip = "Close", onClick = "closePanel" }),
     }),
     ui.separator({ color = "outline/0.3" }),
     ui.scroll({ flexGrow = 1, gap = 12, padding = 14, align = "stretch" }, buildBody()),
@@ -226,7 +226,7 @@ local function refresh()
     end
     if result.timedOut or result.exitCode ~= 0 then
       local err = trim(result.stderr)
-      errorMessage = err ~= "" and err or noctalia.tr("error.read_pool")
+      errorMessage = err ~= "" and err or "Unable to read pool information."
       render()
       return
     end
@@ -306,7 +306,7 @@ local function selectDefaultPool()
         return
       end
     end
-    errorMessage = noctalia.tr("error.no_pools")
+    errorMessage = "No ZFS pools found."
     render()
   end)
 end

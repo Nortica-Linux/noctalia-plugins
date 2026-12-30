@@ -14,15 +14,15 @@ M.STATE_SHUTOFF = 5
 M.STATE_CRASHED = 6
 M.STATE_SUSPENDED = 7
 
-local STATE_KEYS = {
-  [0] = "state.none",
-  [1] = "state.running",
-  [2] = "state.blocked",
-  [3] = "state.paused",
-  [4] = "state.shutdown",
-  [5] = "state.shutoff",
-  [6] = "state.crashed",
-  [7] = "state.suspended",
+local STATE_NAMES = {
+  [0] = "No state",
+  [1] = "Running",
+  [2] = "Blocked",
+  [3] = "Paused",
+  [4] = "Shutting down",
+  [5] = "Shut off",
+  [6] = "Crashed",
+  [7] = "Suspended",
 }
 
 local function trim(value)
@@ -43,8 +43,7 @@ function M.isActive(state)
 end
 
 function M.stateName(state)
-  local key = STATE_KEYS[state]
-  return key and noctalia.tr(key) or string.format(noctalia.tr("state.unknown"), tostring(state))
+  return STATE_NAMES[state] or ("Unknown (" .. tostring(state) .. ")")
 end
 
 function M.stateColor(state)

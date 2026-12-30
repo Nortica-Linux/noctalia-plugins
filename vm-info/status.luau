@@ -25,19 +25,19 @@ end
 
 local function tooltipText()
   if not snapshot then
-    return noctalia.tr("tooltip.checking")
+    return "Checking virtual machines…"
   end
   if snapshot.available == 0 then
-    return noctalia.tr("tooltip.unavailable")
+    return "VM Info: libvirt unavailable"
   end
 
   local lines = {
-    string.format(noctalia.tr("tooltip.summary"), snapshot.running, snapshot.total),
+    string.format("VMs: %d running / %d total", snapshot.running, snapshot.total),
   }
   for _, connection in ipairs(backend.CONNECTIONS) do
     local count = snapshot.perConnection[connection.label]
     if count ~= nil then
-      table.insert(lines, string.format("%s: %d", noctalia.tr("connection." .. connection.label), count))
+      table.insert(lines, string.format("%s: %d", connection.label, count))
     end
   end
   return table.concat(lines, "\n")

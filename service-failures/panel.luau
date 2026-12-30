@@ -10,12 +10,8 @@ local generation = 0
 local units = {}
 local errors = {}
 
-local function scopeLabel(scope)
-  return noctalia.tr("scope." .. scope)
-end
-
 local function errorMessage(entry)
-  local base = string.format(noctalia.tr("error.check"), scopeLabel(entry.scope))
+  local base = string.format("Could not check %s units", entry.scope)
   if entry.detail ~= "" then
     return base .. ": " .. entry.detail
   end
@@ -26,7 +22,7 @@ local function unitCard(unit)
   local rows = {
     ui.row({ gap = 8, align = "center" }, {
       ui.label({ text = unit.name, fontWeight = "bold", color = "error", flexGrow = 1 }),
-      ui.label({ text = scopeLabel(unit.scope), color = "outline", fontSize = 12 }),
+      ui.label({ text = unit.scope, color = "outline", fontSize = 12 }),
     }),
   }
 
@@ -35,7 +31,7 @@ local function unitCard(unit)
   end
 
   table.insert(rows, ui.label({
-    text = unit.details or noctalia.tr("panel.loading_details"),
+    text = unit.details or "Loading failure details…",
     color = "on_surface",
     maxLines = 40,
   }))
@@ -50,12 +46,9 @@ end
 
 local function subtitleText()
   if loading then
-    return noctalia.tr("panel.checking")
+    return "Checking services…"
   end
-  if #units == 1 then
-    return noctalia.tr("panel.subtitle_one")
-  end
-  return string.format(noctalia.tr("panel.subtitle_many"), #units)
+  return string.format("%d failed · system and user", #units)
 end
 
 local function render()
@@ -73,8 +66,8 @@ local function render()
   end
 
   if #units == 0 then
-    local text = loading and noctalia.tr("panel.checking")
-      or (#errors == 0 and noctalia.tr("panel.healthy") or noctalia.tr("panel.partial"))
+    local text = loading and "Checking services…"
+      or (#errors == 0 and "No failed services. All clear." or "Unable to check all services.")
     table.insert(body, ui.column({
       padding = 14,
       radius = 10,
@@ -88,11 +81,11 @@ local function render()
     ui.row({ padding = 14, gap = 10, align = "center" }, {
       ui.glyph({ name = "activity", size = 22, color = #units > 0 and "error" or "outline" }),
       ui.column({ gap = 2, flexGrow = 1 }, {
-        ui.label({ text = noctalia.tr("panel.title"), fontSize = 18, fontWeight = "bold" }),
+        ui.label({ text = "Service Failures", fontSize = 18, fontWeight = "bold" }),
         ui.label({ text = subtitleText(), color = "on_surface_variant" }),
       }),
-      ui.button({ glyph = "refresh", variant = "ghost", tooltip = noctalia.tr("action.refresh"), onClick = "refreshNow" }),
-      ui.button({ glyph = "close", variant = "ghost", tooltip = noctalia.tr("action.close"), onClick = "closePanel" }),
+      ui.button({ glyph = "refresh", variant = "ghost", tooltip = "Refresh", onClick = "refreshNow" }),
+      ui.button({ glyph = "close", variant = "ghost", tooltip = "Close", onClick = "closePanel" }),
     }),
     ui.separator({ color = "outline/0.3" }),
     ui.scroll({ flexGrow = 1, gap = 12, padding = 14, align = "stretch" }, body),
@@ -146,7 +139,7 @@ local function refresh()
         if output then
           unit.details = output
         else
-          unit.details = noctalia.tr("error.details") .. (err ~= "" and (" " .. err) or "")
+          unit.details = "Could not read unit details." .. (err ~= "" and (" " .. err) or "")
         end
 
         remaining = remaining - 1

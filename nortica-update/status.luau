@@ -51,30 +51,26 @@ local function render()
 
   local lines = {}
   if busy and not checked then
-    table.insert(lines, noctalia.tr("tooltip.checking"))
+    table.insert(lines, "Checking for Nortica updates…")
   elseif checkError then
-    table.insert(lines, noctalia.tr("tooltip.error"))
+    table.insert(lines, "Couldn’t check for Nortica updates")
     if checkError ~= "" then
       table.insert(lines, checkError)
     end
-    table.insert(lines, noctalia.tr("tooltip.retry"))
+    table.insert(lines, "Retrying in 15 minutes")
   elseif hasUpdate then
-    if current then
-      table.insert(lines, string.format(noctalia.tr("tooltip.available_from"), current, latest))
-    else
-      table.insert(lines, string.format(noctalia.tr("tooltip.available"), latest))
-    end
+    table.insert(lines, current
+      and string.format("Nortica %s → %s available", current, latest)
+      or string.format("Nortica %s available", latest))
     for _, line in ipairs(summaries) do
       table.insert(lines, line)
     end
-    table.insert(lines, noctalia.tr("tooltip.hint"))
+    table.insert(lines, "Left-click: nortica --update · Right-click: check now")
   else
-    if current then
-      table.insert(lines, string.format(noctalia.tr("tooltip.up_to_date_version"), current))
-    else
-      table.insert(lines, noctalia.tr("tooltip.up_to_date"))
-    end
-    table.insert(lines, noctalia.tr("tooltip.hint"))
+    table.insert(lines, current
+      and string.format("Nortica %s is up to date", current)
+      or "Nortica is up to date")
+    table.insert(lines, "Left-click: nortica --update · Right-click: check now")
   end
 
   barWidget.setTooltip(table.concat(lines, "\n"))
@@ -91,7 +87,7 @@ local function runCheck()
   local function onCheck(result)
     if result.timedOut or result.exitCode ~= 0 then
       local detail = (result.stderr or ""):match("[^\r\n]+") or ""
-      checkError = result.timedOut and noctalia.tr("error.timeout") or detail:sub(1, 240)
+      checkError = result.timedOut and "Timed out" or detail:sub(1, 240)
       finish(RETRY_MS)
       return
     end
@@ -101,15 +97,15 @@ local function runCheck()
     if latest and latest ~= notified then
       notified = latest
       noctalia.notify(
-        string.format(noctalia.tr("notify.title"), latest),
-        noctalia.tr("notify.body")
+        string.format("Nortica %s available", latest),
+        "Click the Nortica Update widget to run nortica --update."
       )
     end
     finish(REFRESH_MS)
   end
 
   if not noctalia.runAsync({ "nortica", "--check" }, onCheck, TIMEOUT_MS) then
-    onCheck({ exitCode = 1, stderr = noctalia.tr("error.start") })
+    onCheck({ exitCode = 1, stderr = "Could not start nortica" })
   end
 end
 
@@ -140,10 +136,10 @@ end
 
 function onClick()
   if not latest then
-    noctalia.notify(noctalia.tr("notify.up_to_date"))
+    noctalia.notify("No updates available")
     return
   end
   if not noctalia.runAsync({ "alacritty", "-e", "sh", "-c", UPGRADE_CMD }) then
-    noctalia.notifyError(noctalia.tr("launch_error"))
+    noctalia.notifyError("Couldn’t open Alacritty for nortica --update.")
   end
 end

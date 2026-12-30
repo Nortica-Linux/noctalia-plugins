@@ -57,33 +57,33 @@ local function render()
 
   local lines = {}
   if busy then
-    table.insert(lines, noctalia.tr("tooltip.checking"))
+    table.insert(lines, "Checking for updates…")
   elseif failed then
-    table.insert(lines, complete and noctalia.tr("tooltip.stale") or noctalia.tr("tooltip.unavailable"))
+    table.insert(lines, complete and "Last known update count (stale)" or "Update count unavailable")
   elseif total == 0 then
-    table.insert(lines, noctalia.tr("tooltip.up_to_date"))
+    table.insert(lines, "System is up to date")
   elseif total == 1 then
-    table.insert(lines, noctalia.tr("tooltip.one"))
+    table.insert(lines, "1 update available")
   else
-    table.insert(lines, string.format(noctalia.tr("tooltip.many"), total))
+    table.insert(lines, string.format("%d updates available", total))
   end
 
   if counts.APT ~= nil then
-    table.insert(lines, "APT: " .. counts.APT .. (stale.APT and (" " .. noctalia.tr("tooltip.cached")) or ""))
+    table.insert(lines, "APT: " .. counts.APT .. (stale.APT and " (last check)" or ""))
   end
   if counts.Flatpak ~= nil then
-    table.insert(lines, "Flatpak: " .. counts.Flatpak .. (stale.Flatpak and (" " .. noctalia.tr("tooltip.cached")) or ""))
+    table.insert(lines, "Flatpak: " .. counts.Flatpak .. (stale.Flatpak and " (last check)" or ""))
   end
   for _, message in ipairs(errors) do
     table.insert(lines, message)
   end
   if failed then
-    table.insert(lines, noctalia.tr("tooltip.retry"))
+    table.insert(lines, "Retrying in 5 minutes")
   end
   if launchError then
-    table.insert(lines, noctalia.tr("launch_error"))
+    table.insert(lines, "Couldn’t start the upgrade terminal.")
   end
-  table.insert(lines, noctalia.tr("tooltip.hint"))
+  table.insert(lines, "Left-click: upgrade · Right-click: refresh")
 
   barWidget.setTooltip(table.concat(lines, "\n"))
 end
@@ -114,8 +114,8 @@ function update()
     local function completed(result)
       if result.exitCode ~= 0 or result.timedOut or result.stdoutTruncated then
         stale[check.name] = true
-        local reason = result.timedOut and noctalia.tr("error.timeout")
-          or (result.stdoutTruncated and noctalia.tr("error.truncated") or string.format(noctalia.tr("error.exit"), result.exitCode))
+        local reason = result.timedOut and "timed out"
+          or (result.stdoutTruncated and "output truncated" or ("exit " .. tostring(result.exitCode)))
         local detail = (result.stderr or ""):match("E:[^\r\n]+") or (result.stderr or ""):match("[^\r\n]+")
         table.insert(errors, check.name .. ": " .. reason .. (detail and (" — " .. detail:sub(1, 240)) or ""))
       else
@@ -158,7 +158,7 @@ function onClick()
 
   launchError = not noctalia.runAsync(args)
   if launchError then
-    noctalia.notifyError(noctalia.tr("launch_error"))
+    noctalia.notifyError("Couldn’t start the upgrade terminal.")
   end
   render()
 end
