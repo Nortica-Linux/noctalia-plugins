@@ -67,14 +67,14 @@ local function render()
     for _, line in ipairs(summaries) do
       table.insert(lines, line)
     end
-    table.insert(lines, noctalia.tr("tooltip.hint_update"))
+    table.insert(lines, noctalia.tr("tooltip.hint"))
   else
     if current then
       table.insert(lines, string.format(noctalia.tr("tooltip.up_to_date_version"), current))
     else
       table.insert(lines, noctalia.tr("tooltip.up_to_date"))
     end
-    table.insert(lines, noctalia.tr("tooltip.hint_check"))
+    table.insert(lines, noctalia.tr("tooltip.hint"))
   end
 
   barWidget.setTooltip(table.concat(lines, "\n"))
@@ -139,11 +139,7 @@ function onRightClick()
 end
 
 function onClick()
-  if latest then
-    if not noctalia.runAsync({ "alacritty", "-e", "sh", "-c", UPGRADE_CMD }) then
-      noctalia.notifyError(noctalia.tr("launch_error"))
-    end
-  else
-    update()
+  if not noctalia.runAsync({ "alacritty", "-e", "sh", "-c", UPGRADE_CMD }) then
+    noctalia.notifyError(noctalia.tr("launch_error"))
   end
 end
