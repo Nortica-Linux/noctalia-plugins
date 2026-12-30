@@ -12,3 +12,55 @@ plugin_api = 24
 tags = ["bar", "utility"]
 added_at = 1798577097
 updated_at = 1798577097
+
+[[plugin]]
+id = "nortica/service-failures"
+name = "Service Failures"
+version = "1.0.0"
+author = "Nortica Linux"
+license = "MIT"
+icon = "activity"
+description = "Monitor failed systemd system and user services."
+plugin_api = 24
+tags = ["bar", "panel", "system"]
+added_at = 1798614746
+updated_at = 1798614746
+
+[[plugin]]
+id = "nortica/updates"
+name = "Updates"
+version = "1.0.0"
+author = "Nortica Linux"
+license = "MIT"
+icon = "download"
+description = "Check for APT and Flatpak updates and upgrade in a terminal."
+plugin_api = 24
+tags = ["bar", "system"]
+added_at = 1798614004
+updated_at = 1798614746
+
+[[plugin]]
+id = "nortica/vm-info"
+name = "VM Info"
+version = "1.0.0"
+author = "Nortica Linux"
+license = "MIT"
+icon = "server"
+description = "Monitor QEMU/KVM virtual machines via libvirt."
+plugin_api = 24
+tags = ["bar", "panel", "system"]
+added_at = 1798614004
+updated_at = 1798614746
+
+[[plugin]]
+id = "nortica/zfs-info"
+name = "ZFS Info"
+version = "1.0.0"
+author = "Nortica Linux"
+license = "MIT"
+icon = "database"
+description = "Monitor ZFS pool health, capacity, I/O and datasets."
+plugin_api = 24
+tags = ["bar", "panel", "system"]
+added_at = 1798614746
+updated_at = 1798614746
